@@ -41,16 +41,17 @@ npm run motor:validate-abas # Aceite fi_treasury + credito_alternativo
 npm run motor:pipeline      # Score uma aba (manual)
 npm run motor:report        # relatório .md
 npm run motor:symbol        # on-demand um ticker (--symbol / --class-id)
-npm run motor:blob-upload   # snapshot + SQLite → Blob
+npm run motor:blob-upload   # snapshot + SQLite → Blob (opcional, front)
+npm run motor:export-outcome # outcome legível → data/motor/latest/ (GitHub)
 ```
 
-Variáveis: `FRED_API_KEY` (`.env.local`), `BLOB_READ_WRITE_TOKEN` (Vercel + GH Actions).
+Variáveis: `FRED_API_KEY` (`.env.local`), `BLOB_READ_WRITE_TOKEN` (opcional — front Vercel).
 
 ## Entrega e deploy
 
 - **Commit + push em `main`** após cada entrega de código (regra: `.cursor/rules/auto-commit-deploy.mdc`).
-- **Vercel Production** deploya automaticamente em cada push em `main`.
-- **Motor** (SQLite/snapshot no Blob): workflow `motor-daily.yml` (06:00 UTC) ou Actions → Motor Daily → Run workflow.
+- **Vercel Production** deploya automaticamente em cada push em `main` (front secundário).
+- **Motor** — canal principal de leitura: GitHub `data/motor/latest/` (outcome.md). Workflow `motor-daily.yml` (06:00 UTC) gera, comita e opcionalmente sincroniza Blob.
 
 ## Stack app (legado / mantido)
 

@@ -2,7 +2,7 @@ name: Motor Daily
 
 on:
   schedule:
-    # 06:00 UTC — antes dos crons Vercel (ingest-market 11:00, qi-macro 11:15)
+    # 06:00 UTC — outcome no GitHub é o canal principal de leitura
     - cron: "0 6 * * *"
   workflow_dispatch:
   # Disparo remoto sem gh local: commit em main com [motor-daily] na mensagem
@@ -12,6 +12,9 @@ on:
 concurrency:
   group: motor-daily
   cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   motor:
@@ -44,25 +47,30 @@ jobs:
       - name: Install motor dependencies
         run: pip install -r motor/requirements.txt
 
-      - name: Preflight — secrets obrigatórios
+      - name: Preflight — FRED obrigatório; Blob opcional
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: |
           if [ -z "$FRED_API_KEY" ]; then
-            echo "::error::FRED_API_KEY ausente nos GitHub Actions secrets. Repo → Settings → Secrets → Actions → New secret."
+            echo "::error::FRED_API_KEY ausente nos GitHub Actions secrets."
             exit 1
           fi
           if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then
-            echo "::error::BLOB_READ_WRITE_TOKEN ausente nos GitHub Actions secrets."
-            exit 1
+            echo "::warning::BLOB_READ_WRITE_TOKEN ausente — front Vercel sem sync; outcome ainda vai para o GitHub."
+          else
+            echo "Preflight OK (FRED + Blob)."
           fi
-          echo "Preflight OK (FRED + Blob configurados)."
 
       - name: Download SQLite from Vercel Blob
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-        run: python motor/scripts/blob_sync.py download
+        run: |
+          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then
+            echo "Sem Blob token — pulando download"
+            exit 0
+          fi
+          python motor/scripts/blob_sync.py download
         continue-on-error: true
 
       - name: Apply SQLite schema (Fase 2 migrations)
@@ -76,12 +84,47 @@ jobs:
       - name: Validate MVP abas + snapshot
         run: PYTHONPATH=. python motor/scripts/validate_abas.py
 
-      - name: Upload SQLite and dashboard snapshot to Vercel Blob
-        env:
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-        run: python motor/scripts/blob_sync.py upload
+      - name: Export outcome legível para o GitHub
+        run: |
+          PYTHONPATH=. python motor/scripts/export_github_outcome.py
+          mkdir -p data/motor/latest/reports
+          if [ -d motor/output ]; then
+            cp -f motor/output/relatorio_*.md data/motor/latest/reports/ 2>/dev/null || true
+          fi
+          ls -la data/motor/latest/
 
-      - name: Upload relatórios to Vercel Blob
+      - name: Commit outcome no GitHub
+        run: |
+          git config user.name "atlas-motor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/motor/latest data/motor/archive
+          if git diff --staged --quiet; then
+            echo "Sem mudanças de outcome"
+          else
+            # NÃO usar [motor-daily] na mensagem — evita loop do workflow
+            AS_OF=$(python3 -c "import json; print(json.load(open('data/motor/latest/resumo.json')).get('asOf',''))" 2>/dev/null || date -u +%F)
+            git commit -m "chore(motor): outcome diário ${AS_OF}"
+            git push
+          fi
+
+      - name: Upload SQLite/snapshot to Vercel Blob (opcional — front)
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-        run: python motor/scripts/blob_sync.py upload-reports
+        run: |
+          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then
+            echo "Sem Blob token — pulando upload"
+            exit 0
+          fi
+          python motor/scripts/blob_sync.py upload
+        continue-on-error: true
+
+      - name: Upload relatórios to Vercel Blob (opcional)
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          if [ -z "$BLOB_READ_WRITE_TOKEN" ]; then
+            echo "Sem Blob token — pulando upload-reports"
+            exit 0
+          fi
+          python motor/scripts/blob_sync.py upload-reports
+        continue-on-error: true

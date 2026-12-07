@@ -72,6 +72,18 @@ def download_db() -> bool:
     return True
 
 
+def download_snapshot() -> bool:
+    """Baixa dashboard-snapshot.json do Blob para motor/data/."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data = _download_blob_bytes(SNAPSHOT_BLOB_PATH)
+    if not data:
+        print(f"[blob_sync] Snapshot ausente no Blob ({SNAPSHOT_BLOB_PATH})")
+        return False
+    SNAPSHOT_PATH.write_bytes(data)
+    print(f"[blob_sync] Snapshot OK → {SNAPSHOT_PATH} ({len(data)} bytes)")
+    return True
+
+
 def _put_bytes(pathname: str, data: bytes, content_type: str) -> str:
     url = f"{BLOB_API}/{pathname}"
     headers = _headers(content_type=content_type)
@@ -160,13 +172,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sincroniza motor com Vercel Blob")
     parser.add_argument(
         "action",
-        choices=["download", "upload", "upload-reports", "upload-snapshot", "sync"],
-        help="download | upload | upload-reports | upload-snapshot | sync",
+        choices=[
+            "download",
+            "download-snapshot",
+            "upload",
+            "upload-reports",
+            "upload-snapshot",
+            "sync",
+        ],
+        help="download | download-snapshot | upload | upload-reports | upload-snapshot | sync",
     )
     args = parser.parse_args()
     try:
         if args.action == "download":
             download_db()
+        elif args.action == "download-snapshot":
+            ok = download_snapshot()
+            if not ok:
+                sys.exit(2)
         elif args.action == "upload":
             upload_db()
             upload_snapshot()

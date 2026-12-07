@@ -16,8 +16,9 @@ Use este documento como **prompt base** no Claude Web (ou outro assistente) para
 | Commits | GitHub `main` |
 | CI (lint/test/build) | GitHub Actions `ci.yml` |
 | Deploy Vercel | GitHub Actions `vercel-deploy.yml` **ou** integração Git Vercel |
-| Motor Python (scores) | GitHub Actions `motor-daily.yml` 06:00 UTC → Vercel Blob |
-| Snapshot Home/Markets | Blob `motor/dashboard-snapshot.json` |
+| Motor Python (scores) | GitHub Actions `motor-daily.yml` 06:00 UTC → **GitHub** `data/motor/latest/` (+ Blob opcional) |
+| Outcome legível | `data/motor/latest/outcome.md` + `resumo.json` |
+| Snapshot Home/Markets | Blob `motor/dashboard-snapshot.json` (front) |
 
 **Problema comum:** commits aparecem no GitHub com CI verde, mas a Vercel **não builda** → integração Git desconectada ou falta `VERCEL_TOKEN` no GitHub.
 

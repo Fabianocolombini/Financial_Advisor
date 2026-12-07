@@ -44,8 +44,10 @@
     "motor:validate-abas": "PYTHONPATH=. python3 motor/scripts/validate_abas.py",
     "motor:verify-cloud-snapshot": "python3 motor/scripts/verify_cloud_snapshot.py",
     "motor:blob-download": "python3 motor/scripts/blob_sync.py download",
+    "motor:blob-download-snapshot": "python3 motor/scripts/blob_sync.py download-snapshot",
     "motor:blob-upload": "python3 motor/scripts/blob_sync.py upload",
     "motor:blob-upload-reports": "python3 motor/scripts/blob_sync.py upload-reports",
+    "motor:export-outcome": "PYTHONPATH=. python3 motor/scripts/export_github_outcome.py",
     "motor:trigger-daily": "bash scripts/trigger-motor-daily-cloud.sh"
   },
   "dependencies": {

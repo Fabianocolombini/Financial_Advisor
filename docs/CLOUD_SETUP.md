@@ -15,10 +15,10 @@ Este guia cobre o que roda na nuvem vs. local, e os passos para ativar login Goo
 | Login Google | Vercel + Google Cloud | `AUTH_ENABLED=true` | Neon (`User`, `Session`) |
 | `ingest-market` | Vercel Cron 11:00 UTC | `vercel.json` | `MarketSeries` / `MarketObservation` |
 | `qi-macro` | Vercel Cron 11:15 UTC | `vercel.json` | `QiMacroSeries` / `QiMacroSeriesPoint` |
-| **Motor Python** (`motor/`) | **GitHub Actions** 06:00 UTC | `.github/workflows/motor-daily.yml` | SQLite em **Vercel Blob** |
-| Relatórios motor (`.md`) | Vercel Blob | upload pós-pipeline | `motor/reports/*.md` |
+| **Motor Python** (`motor/`) | **GitHub Actions** 06:00 UTC | `.github/workflows/motor-daily.yml` | Outcome em **GitHub** `data/motor/latest/` (+ Blob opcional) |
+| Relatórios motor (`.md`) | GitHub (+ Blob opcional) | commit pós-pipeline | `data/motor/latest/reports/` |
 
-**Você não precisa** rodar `npm run motor:*` localmente em produção. O workflow baixa o SQLite do Blob, executa ingestão + pipeline + relatórios, e reenvia o banco atualizado.
+**Você não precisa** rodar `npm run motor:*` localmente em produção. O workflow executa o daily, **commita o outcome no GitHub** (canal principal de leitura) e, se houver token, sincroniza SQLite/snapshot no Blob para o front.
 
 ---
 
@@ -113,27 +113,31 @@ Resposta `401` = `CRON_SECRET` ausente ou incorreto na Vercel.
 
 ---
 
-## 3. Motor Python (GitHub Actions + Vercel Blob)
+## 3. Motor Python (GitHub Actions — outcome no repo)
 
 O motor usa Python + SQLite (`motor/data/historico.db`). A Vercel **não** executa pipelines Python longos — o workflow [`.github/workflows/motor-daily.yml`](../.github/workflows/motor-daily.yml) faz isso.
+
+**Canal principal de leitura:** `data/motor/latest/outcome.md` no GitHub (commitado pelo workflow). Blob/Vercel front é opcional.
 
 ### 3.1 Fluxo diário (06:00 UTC)
 
 ```mermaid
 flowchart LR
-  A[GitHub Actions] --> B[Download SQLite do Blob]
-  B --> C[motor: fontes + pipeline + relatórios]
-  C --> D[Upload SQLite + .md ao Blob]
+  A[GitHub Actions] --> B[Download SQLite do Blob opcional]
+  B --> C[motor: fontes + pipeline + snapshot]
+  C --> D[Export outcome.md + commit no GitHub]
+  D --> E[Upload Blob opcional front]
 ```
 
 Passos do workflow:
 
-1. `python motor/scripts/blob_sync.py download` — restaura `historico.db` (ignora 404 na primeira execução).
-2. `python motor/scripts/run_daily.py` — ingestão de fontes, pipeline de todas as abas (`fi_treasury`, `credito_alternativo`, …), relatórios `.md`.
-3. `python motor/scripts/blob_sync.py upload` — persiste SQLite.
-4. `python motor/scripts/blob_sync.py upload-reports` — envia relatórios para `motor/reports/`.
+1. `python motor/scripts/blob_sync.py download` — restaura `historico.db` se houver token Blob (ignora 404 na 1ª execução).
+2. `python motor/scripts/run_daily.py` — ingestão + pipeline + snapshot.
+3. `python motor/scripts/export_github_outcome.py` — gera `data/motor/latest/outcome.md` + `resumo.json`.
+4. **Commit + push** do outcome no `main` (sem `[motor-daily]` na mensagem — evita loop).
+5. (Opcional) upload SQLite/snapshot/relatórios ao Blob para o front Vercel.
 
-### 3.2 Vercel Blob
+### 3.2 Vercel Blob (opcional)
 
 1. No painel Vercel do projeto **financial-advisor** → **Storage** → **Create Database/Store** → **Blob**.
 2. Copie o token **Read-Write** (`BLOB_READ_WRITE_TOKEN`).
@@ -144,14 +148,14 @@ Em **GitHub → Settings → Secrets and variables → Actions** do repositório
 
 | Secret | Descrição |
 |--------|-----------|
-| `FRED_API_KEY` | Chave FRED (mesma da Vercel) |
-| `BLOB_READ_WRITE_TOKEN` | Token Vercel Blob Read-Write |
+| `FRED_API_KEY` | Chave FRED (**obrigatório**) |
+| `BLOB_READ_WRITE_TOKEN` | Token Vercel Blob (**opcional** — só front) |
 
 ### 3.4 Ativar o workflow
 
 1. **Commit e push** dos ficheiros `.github/workflows/motor-daily.yml` e `motor/scripts/*` para `main`.
 2. Em **Actions → Motor Daily → Run workflow** para teste manual.
-3. Verifique logs: download → pipeline → upload sem erros.
+3. Verifique logs: pipeline → export outcome → commit GitHub. Confirme `data/motor/latest/outcome.md` atualizado no repo.
 
 ### 3.5 Disparo opcional via Vercel
 

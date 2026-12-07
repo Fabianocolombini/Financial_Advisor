@@ -1,0 +1,13 @@
+{
+  "asOf": null,
+  "generatedAt": null,
+  "source": "pending-first-motor-daily",
+  "qualityOk": false,
+  "qualityIssues": ["Aguardando primeira execução do Motor Daily no GitHub Actions"],
+  "qualityWarnings": [],
+  "nClasses": 0,
+  "nTickers": 0,
+  "classes": [],
+  "topTickers": [],
+  "buyCandidates": []
+}

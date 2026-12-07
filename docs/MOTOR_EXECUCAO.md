@@ -16,7 +16,7 @@ Snapshot passa a incluir `isProxy` / `proxyRationale` em indicadores e bloco `mo
 
 ## Etapa 1A (pronto — validação em produção)
 
-**Markets** lê `dashboard-snapshot.json` no Vercel Blob. Motor Daily atualiza diário.
+**Canal principal:** outcome no GitHub (`data/motor/latest/`). Blob/Vercel front é opcional.
 
 | Comando | Função |
 |---------|--------|
@@ -24,12 +24,13 @@ Snapshot passa a incluir `isProxy` / `proxyRationale` em indicadores e bloco `mo
 | `npm run motor:fontes` | Ingest manifesto (`fontes_manifest.json`) |
 | `npm run motor:export-catalog` | Catálogo TS → `motor/config/catalog_by_class.json` |
 | `npm run motor:daily` | **1A completo:** fontes → macro 16 abas → top-90% liquidez → relatórios MVP → snapshot |
+| `npm run motor:export-outcome` | Gera `data/motor/latest/outcome.md` + `resumo.json` a partir do snapshot |
 | `npm run motor:validate-abas` | Aceite fi_treasury + credito_alternativo + snapshot |
 | `npm run motor:symbol -- --symbol X --class-id Y` | On-demand um ticker (★ watchlist) |
-| `npm run motor:blob-upload` | Publica SQLite + snapshot no Blob |
+| `npm run motor:blob-upload` | Publica SQLite + snapshot no Blob (opcional) |
 | `npm run motor:verify-cloud-snapshot` | Valida snapshot no Blob |
 
-**Critério de pronto 1A:** Motor Daily verde; snapshot com `classes` + `tickers`, `quality.ok`; Markets com scores para papéis líquidos.
+**Critério de pronto 1A:** Motor Daily verde; `data/motor/latest/outcome.md` atualizado no repo; snapshot com `classes` + `tickers`, `quality.ok`.
 
 Guia de teste: [ETAPA_1A_TESTE.md](ETAPA_1A_TESTE.md).
 

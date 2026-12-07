@@ -1,0 +1,42 @@
+name: Motor Outcome from Blob
+
+# Se o daily já rodou e só falta republicar o outcome no GitHub a partir do Blob.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  outcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install -r motor/requirements.txt
+
+      - name: Download snapshot from Blob
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: python motor/scripts/blob_sync.py download-snapshot
+
+      - name: Export outcome
+        run: PYTHONPATH=. python motor/scripts/export_github_outcome.py
+
+      - name: Commit
+        run: |
+          git config user.name "atlas-motor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/motor/latest data/motor/archive
+          if git diff --staged --quiet; then
+            echo "Sem mudanças"
+          else
+            AS_OF=$(python3 -c "import json; print(json.load(open('data/motor/latest/resumo.json')).get('asOf',''))")
+            git commit -m "chore(motor): outcome diário ${AS_OF}"
+            git push
+          fi
