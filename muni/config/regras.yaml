@@ -1,0 +1,13 @@
+vencimento_min: "2046-01-01"
+vencimento_max: "2056-12-31"
+ytw_min_pct: 5.00
+preco_min: 95.0
+rating_min_sp: "A-"
+rating_min_moodys: "A3"
+max_hospitais: 2
+alerta_setor_a_partir_de: 3
+excluir_amt: true
+excluir_tributavel: true
+excluir_rating_apenas_seguro: true
+dias_negocio_max: 5
+aliquota_liquida: 0.72  # 1 - (24% federal + 3.8% NIIT) aproximado

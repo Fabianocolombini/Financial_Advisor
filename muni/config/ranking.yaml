@@ -1,0 +1,19 @@
+# Ordem de desempate para rank dos APROVADO / APROVADO_COM_PENDENCIA
+ordenacao:
+  - campo: preenche_lacuna_meses
+    direcao: desc
+    peso: 4
+  - campo: emissao_nova
+    direcao: desc
+    peso: 3
+  - campo: yield_liquido_pct
+    direcao: desc
+    peso: 2
+  - campo: spread_curva_pb
+    direcao: desc
+    peso: 1
+
+# Penalidade no score quando setor_qtd_carteira >= limiar (reduz prioridade)
+penalidade_concentracao:
+  limiar: 3
+  pontos_yield: 0.15  # subtrai do yield_liquido_pct efetivo no ranking

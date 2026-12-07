@@ -1,0 +1,36 @@
+# Classificação por palavras-chave na descrição (primeira combinação vence)
+mapeamentos:
+  - setor: hospital
+    palavras: ["hospital", "health", "healthcare", "medical center", "obligated group", "novant"]
+  - setor: habitacao
+    palavras: ["hsg", "housing", "affordable hsg", "mortgage", "mtg", "housing finance"]
+  - setor: aeroporto
+    palavras: ["airport", "o'hare", "aviation"]
+  - setor: ensino_superior_publico
+    palavras: ["university calif", "univ of calif", "state univ", "regents", "board of governors", "univ Calif"]
+  - setor: ensino_superior_privado
+    palavras: ["university", "college", "higher ed", "dartmouth"]
+  - setor: go_escolar
+    palavras: ["isd", "school district", "sch dist", "independent school"]
+  - setor: go_estado
+    palavras: ["st go", "state go", "general obligation"]
+  - setor: go_local
+    palavras: ["city go", "county go", "town go"]
+  - setor: agua_esgoto
+    palavras: ["util sys", "wtr", "wastewtr", "swr", "water", "sewer", "wastewater", "muni water"]
+  - setor: energia
+    palavras: ["pwr auth", "power", "electric", "energy", "utility rev"]
+  - setor: transporte
+    palavras: ["metropolitan transn", "triborough", "port auth", "thruway", "turnpike", "transit", "transport", "mta"]
+  - setor: imposto_dedicado
+    palavras: ["sales tax", "income tax", "special tax", "tax oblig"]
+  - setor: mud
+    palavras: ["mud", "municipal utility district"]
+  - setor: taxa_hoteleira
+    palavras: ["hotel tax", "hotel occupancy", "tourism"]
+
+# Certificados de participação / lease appropriation — não é GO
+estrutura_cop:
+  palavras: ["ctfs partn", "ctfs of partn", "certificates of participation", "cop "]
+
+default: outros

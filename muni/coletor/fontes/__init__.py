@@ -1,0 +1,1 @@
+"""Fontes públicas do coletor."""

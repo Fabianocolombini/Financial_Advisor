@@ -1,0 +1,49 @@
+# Extração de estado a partir da descrição (primeira combinação vence)
+abreviacoes:
+  - estado: NY
+    padroes: ["n y", "n.y.", "new york", "ny "]
+  - estado: FL
+    padroes: ["fla", "florida", "fl "]
+  - estado: TX
+    padroes: ["tex", "texas", "tx "]
+  - estado: CO
+    padroes: ["colo", "colorado", "co "]
+  - estado: PA
+    padroes: [" pa ", "pa.", "pennsylvania"]
+  - estado: CA
+    padroes: ["calif", "california", "ca "]
+  - estado: OH
+    padroes: ["ohio", "oh "]
+  # Estados com nome longo primeiro — evita "SERIES C" casar com SC ("s c")
+  - estado: MT
+    padroes: ["montana st", "montana ", " mont "]
+  - estado: ME
+    padroes: ["maine st", "maine "]
+  - estado: NE
+    padroes: ["nebraska", "neb "]
+  - estado: NC
+    padroes: ["north carolina", "n.c.", " n c "]
+  - estado: SC
+    padroes: ["south carolina", "s.c.", " s c "]
+  - estado: CT
+    padroes: ["conn", "connecticut st", "connecticut"]
+  - estado: DC
+    padroes: ["district columbia", "dist of columbia", "d.c.", "washington dc", "catholic university"]
+  - estado: NJ
+    padroes: ["n j", "n.j.", "new jersey"]
+  - estado: MA
+    padroes: ["mass ", "massachusetts"]
+  - estado: IL
+    padroes: ["illinois", "chicago", "ill ", "o hare", "o'hare", "ohare"]
+  - estado: GA
+    padroes: ["ga ", "georgia"]
+  - estado: VA
+    padroes: ["va ", "virginia"]
+  - estado: WA
+    padroes: ["wash ", "washington st"]
+  - estado: NH
+    padroes: ["n h", "new hampshire", "dartmouth"]
+  - estado: WV
+    padroes: ["w va", "west virginia"]
+  - estado: SD
+    padroes: ["s d", "south dakota"]

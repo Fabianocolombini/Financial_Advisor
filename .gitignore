@@ -59,3 +59,8 @@ __pycache__/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# muni collector
+muni/tests/output/
+muni/**/__pycache__/
+muni/.pytest_cache/

@@ -18,23 +18,26 @@ Classe **`fi_muni`** (tab **Munis**) + página **`/munis`** com o pulse diário 
 
 ## Atualizar o snapshot (automático)
 
-No repo **muni-pulse** (Origin), o workflow **coleta-diaria-munis** roda seg–sex e **commita** `data/muni/latest/` + `data/muni/historico/` mesmo se alguma fonte falhar (`fontes_faltando` no `resumo.json`).
+**Sim — agenda diária no GitHub deste repo:**
+
+| Workflow | Quando (UTC) | Horário aproximado (America/Sao_Paulo) |
+| --- | --- | --- |
+| **Muni Daily** | seg–sex `10:30` e `23:30` | ~07:30 e ~20:30 |
+| Motor Daily | todos os dias `06:00` | ~03:00 |
+
+O job roda `muni/coletor`, publica em `data/muni/latest/` + `data/muni/historico/` e **commita** mesmo se alguma fonte falhar (`fontes_faltando` no `resumo.json`).
+
+Disparo manual: GitHub → **Actions** → **Muni Daily** → **Run workflow**.
 
 ```bash
 # local
-python -m coletor.main --modo producao --max-issue-pages 150
+cd muni && pip install -r requirements.txt
+cp ../data/muni/watchlist.csv ./watchlist.csv
+PYTHONPATH=. python -m coletor.main --modo producao --max-issue-pages 150
+cp -R data/muni/latest/* ../data/muni/latest/
 ```
 
-Espelhar no Atlas (este repo):
-
-```bash
-cp -R ../muni-pulse/data/muni/latest/* data/muni/latest/
-cp -R ../muni-pulse/data/muni/historico/* data/muni/historico/
-cp ../muni-pulse/watchlist.csv data/muni/watchlist.csv
-cp ../muni-pulse/data/enriquecimento_manual.csv data/muni/enriquecimento_manual.csv
-```
-
-Canal principal de leitura: **Git** (`data/muni/latest/outcome` via `resumo.json` + CSVs), não o front Vercel.
+Canal principal de leitura: **Git** (`data/muni/latest/resumo.json` + CSVs), não o front Vercel.
 
 ## Watchlist real
 
