@@ -5,6 +5,8 @@
 Planejamento financeiro pessoal + **motor de decisão por abas** (classes de ativo).
 Suporte educacional — não assessoria regulada.
 
+**Munis (dez/2026):** classe `fi_muni` no Markets + página `/munis` com snapshot do coletor muni-pulse (`data/muni/latest/`). Ver [docs/MUNIS.md](docs/MUNIS.md).
+
 ## Duas linhas no repo
 
 | Linha | Status | Path |

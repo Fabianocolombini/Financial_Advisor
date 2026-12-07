@@ -34,6 +34,7 @@ Com texto na busca: busca normal por símbolo/nome (sem filtro 90%).
 |--------|-----------|-------------------|-----------|----------|-------------------|----------------|
 | Cash | `cash_equivalents` | 25 | ✅ | `cash_equivalents` | AGG | DTB3, CPI |
 | Treasuries | `fi_treasury` | 30 | ✅ | `fi_treasury` | AGG | curva, DGS10 |
+| Munis | `fi_muni` | 30 | ✅ | `fi_muni` | MUB | DGS10/30 + pulse CUSIP `/munis` |
 | IG Bonds | `fi_ig` | 26 | ✅ | `fi_ig` | AGG | spreads IG |
 | High Yield | `fi_hy` | 28 | ✅ | `fi_hy` | AGG | spreads HY |
 | TIPS | `fi_tips` | 25 | ✅ | `fi_tips` | AGG | breakevens, DFII10 |
@@ -85,6 +86,7 @@ Sem overlap no catálogo (`lib/catalog/instruments.ts`).
 |-----------|-------------|-------------------|--------|
 | `cash_equivalents` | T-bills, ultra-short, floating Treasury | SHV, BIL, SGOV, TFLO | Maturidade &lt;1y |
 | `fi_treasury` | Treasuries duration ladder, agregados soberanos | TLT, IEF, GOVT, SHY | Motor aba `fi_treasury` (alias legado `taxas` no SQLite) |
+| `fi_muni` | Municipals tax-exempt (national, short, HY muni, iBonds) | MUB, VTEB, TFI, IBMU, HYD | Motor aba `fi_muni` + página `/munis` (coletores CUSIP) |
 | `fi_ig` | Corporativo IG, agregados | LQD, VCIT, AGG overlap | Spread OAS FRED |
 | `fi_hy` | HY corporativo, fallen angel | HYG, JNK, ANGL | |
 | `fi_tips` | TIPS ETFs | TIP, SCHP, STIP | Motor aba `fi_tips` |

@@ -47,6 +47,8 @@
     "UUP": "currencies",
     "SHY": "cash_equivalents",
     "TLT": "fi_treasury",
+    "MUB": "fi_muni",
+    "VTEB": "fi_muni",
     "LQD": "fi_ig",
     "HYG": "fi_hy",
     "TIP": "fi_tips",
@@ -86,6 +88,24 @@
           "is_proxy": true,
           "proxy_rationale": "CBOE TLT IV quando disponível; fallback vol realizada 20d TLT",
           "ingest_frequency": "daily"
+        }
+      ]
+    },
+    {
+      "id": "fi_muni",
+      "nome": "Fixed Income - Municipal Bonds (tax-exempt)",
+      "indicadores": [
+        { "id": "ust_10y", "nome": "UST 10y", "fonte": "fred", "serie": "DGS10" },
+        { "id": "ust_30y", "nome": "UST 30y", "fonte": "fred", "serie": "DGS30" },
+        { "id": "term_premium", "nome": "Term premium 10y", "fonte": "fred", "serie": "THREEFYTP10" },
+        { "id": "fed_cut_probability", "nome": "Fed cut probability 6m", "fonte": "external", "source": "cme", "series_id": "fed_cut_probability" },
+        {
+          "id": "bond_vol_proxy",
+          "nome": "Bond vol proxy",
+          "fonte": "calculado",
+          "formula": "bond_vol_proxy",
+          "is_proxy": true,
+          "proxy_rationale": "Vol de rates (TLT) como proxy de stress para munis"
         }
       ]
     },

@@ -5,6 +5,7 @@ export const ASSET_CLASS_TABS: AssetClassTab[] = [
   { id: "all", label: "All" },
   { id: "cash_equivalents", label: "Cash" },
   { id: "fi_treasury", label: "Treasuries" },
+  { id: "fi_muni", label: "Munis" },
   { id: "fi_ig", label: "IG Bonds" },
   { id: "fi_hy", label: "High Yield" },
   { id: "fi_tips", label: "TIPS" },

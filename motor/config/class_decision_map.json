@@ -66,6 +66,27 @@
         "security": "treasury_security_v2 — trend/RSI / duration + volume bruto + COT hold-last invertido"
       }
     },
+    "fi_muni": {
+      "role": "Tax-exempt munis — relative value vs Treasuries, duration, and credit quality of state/local issuers.",
+      "indicators": {
+        "timing": ["ust_10y", "fed_cut_probability", "bond_vol_proxy"],
+        "role": ["ust_10y", "ust_30y", "term_premium"],
+        "projection": ["bond_vol_proxy", "ust_10y"],
+        "investability": ["ust_10y", "fed_cut_probability"],
+        "forecast": ["fed_cut_probability", "ust_10y", "term_premium"]
+      },
+      "tickerIndicators": {
+        "timing": ["preco_vs_mm50_dur", "rsi_14_dur"],
+        "role": ["duration_efetiva", "preco_vs_mm200"],
+        "projection": ["preco_vs_mm50_dur", "rsi_14_dur"],
+        "investability": ["volume_negociado"],
+        "forecast": ["rsi_14_dur", "duration_efetiva"]
+      },
+      "models": {
+        "regime": "ig_regime_v1 (proxy) — rates + vol; pulse CUSIP diário em /munis",
+        "security": "ig_security_v2 — trend/RSI / duration vs MUB"
+      }
+    },
     "fi_ig": {
       "role": "Investment grade credit spread vs Treasuries.",
       "indicators": {

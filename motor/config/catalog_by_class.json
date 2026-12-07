@@ -79,10 +79,6 @@
         "name": "Panagram AAA CLO ETF"
       },
       {
-        "symbol": "SHYD",
-        "name": "VanEck Short High Yield Muni ETF"
-      },
-      {
         "symbol": "VMOT",
         "name": "Vanguard Ultra-Short-Term Bond ETF"
       },
@@ -213,26 +209,6 @@
         "name": "SPDR Portfolio Aggregate Bond ETF"
       },
       {
-        "symbol": "VTEB",
-        "name": "Vanguard Tax-Exempt Bond ETF"
-      },
-      {
-        "symbol": "SUB",
-        "name": "iShares Short-Term National Muni Bond ETF"
-      },
-      {
-        "symbol": "SHM",
-        "name": "SPDR Nuveen Bloomberg Short Term Municipal Bond ETF"
-      },
-      {
-        "symbol": "TFI",
-        "name": "SPDR Nuveen Bloomberg Municipal Bond ETF"
-      },
-      {
-        "symbol": "PZA",
-        "name": "Invesco National AMT-Free Municipal Bond ETF"
-      },
-      {
         "symbol": "VMBS",
         "name": "Vanguard Mortgage-Backed Securities ETF"
       },
@@ -243,6 +219,128 @@
       {
         "symbol": "SPTB",
         "name": "SPDR Portfolio Treasury Bond ETF"
+      }
+    ],
+    "fi_muni": [
+      {
+        "symbol": "MUB",
+        "name": "iShares National Muni Bond ETF"
+      },
+      {
+        "symbol": "VTEB",
+        "name": "Vanguard Tax-Exempt Bond ETF"
+      },
+      {
+        "symbol": "TFI",
+        "name": "SPDR Nuveen Bloomberg Municipal Bond ETF"
+      },
+      {
+        "symbol": "PZA",
+        "name": "Invesco National AMT-Free Municipal Bond ETF"
+      },
+      {
+        "symbol": "SUB",
+        "name": "iShares Short-Term National Muni Bond ETF"
+      },
+      {
+        "symbol": "SHM",
+        "name": "SPDR Nuveen Bloomberg Short Term Municipal Bond ETF"
+      },
+      {
+        "symbol": "IBMU",
+        "name": "iShares iBonds Dec 2030 Term Muni ETF"
+      },
+      {
+        "symbol": "IBMM",
+        "name": "iShares iBonds Dec 2024 Term Muni Bond ETF"
+      },
+      {
+        "symbol": "IBMN",
+        "name": "iShares iBonds Dec 2025 Term Muni Bond ETF"
+      },
+      {
+        "symbol": "IBMO",
+        "name": "iShares iBonds Dec 2026 Term Muni Bond ETF"
+      },
+      {
+        "symbol": "IBMP",
+        "name": "iShares iBonds Dec 2027 Term Muni Bond ETF"
+      },
+      {
+        "symbol": "IBMQ",
+        "name": "iShares iBonds Dec 2028 Term Muni Bond ETF"
+      },
+      {
+        "symbol": "ITM",
+        "name": "VanEck Intermediate Muni ETF"
+      },
+      {
+        "symbol": "MLN",
+        "name": "VanEck Long Muni ETF"
+      },
+      {
+        "symbol": "HYMB",
+        "name": "SPDR Nuveen Bloomberg High Yield Municipal Bond ETF"
+      },
+      {
+        "symbol": "HYD",
+        "name": "VanEck High Yield Muni ETF"
+      },
+      {
+        "symbol": "FMHI",
+        "name": "First Trust Municipal High Income ETF"
+      },
+      {
+        "symbol": "SHYD",
+        "name": "VanEck Short High Yield Muni ETF"
+      },
+      {
+        "symbol": "HYMU",
+        "name": "BlackRock High Yield Muni Income Bond ETF"
+      },
+      {
+        "symbol": "HMOP",
+        "name": "Hartford Municipal Opportunities ETF"
+      },
+      {
+        "symbol": "FMB",
+        "name": "First Trust Managed Municipal ETF"
+      },
+      {
+        "symbol": "MUNI",
+        "name": "PIMCO Intermediate Municipal Bond Active ETF"
+      },
+      {
+        "symbol": "JMST",
+        "name": "JPMorgan Ultra-Short Municipal Income ETF"
+      },
+      {
+        "symbol": "TAXF",
+        "name": "American Century Diversified Municipal Bond ETF"
+      },
+      {
+        "symbol": "MUST",
+        "name": "Columbia Multi-Sector Municipal Income ETF"
+      },
+      {
+        "symbol": "SCMB",
+        "name": "Schwab Municipal Bond ETF"
+      },
+      {
+        "symbol": "XMPT",
+        "name": "VanEck CEF Muni Income ETF"
+      },
+      {
+        "symbol": "BAB",
+        "name": "Invesco Taxable Municipal Bond ETF"
+      },
+      {
+        "symbol": "RVNU",
+        "name": "Xtrackers Municipal Infrastructure Revenue Bond ETF"
+      },
+      {
+        "symbol": "MMIN",
+        "name": "IQ MacKay Municipal Insured ETF"
       }
     ],
     "fi_ig": [
@@ -423,18 +521,6 @@
       {
         "symbol": "BSJO",
         "name": "Invesco BulletShares 2031 High Yield Corporate Bond ETF"
-      },
-      {
-        "symbol": "HYMB",
-        "name": "SPDR Nuveen Bloomberg High Yield Municipal Bond ETF"
-      },
-      {
-        "symbol": "HYD",
-        "name": "VanEck High Yield Muni ETF"
-      },
-      {
-        "symbol": "FMHI",
-        "name": "First Trust Municipal High Income ETF"
       },
       {
         "symbol": "HYBB",

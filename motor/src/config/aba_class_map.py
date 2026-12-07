@@ -2,6 +2,7 @@
 
 ABA_TO_CLASS: dict[str, str] = {
     "fi_treasury": "fi_treasury",
+    "fi_muni": "fi_muni",
     "credito_alternativo": "alt_bdc",
     "cash_equivalents": "cash_equivalents",
     "fi_ig": "fi_ig",
@@ -27,6 +28,7 @@ ABA_LEGACY_ALIASES: dict[str, str] = {
 
 CLASS_LABELS: dict[str, str] = {
     "fi_treasury": "Treasuries",
+    "fi_muni": "Munis",
     "alt_bdc": "Alternative Credit (BDC)",
     "fi_ig": "IG Bonds",
     "fi_hy": "High Yield",
@@ -51,6 +53,7 @@ CLASS_TO_ABA: dict[str, str] = {class_id: aba_id for aba_id, class_id in ABA_TO_
 # Sector benchmarks for technical score (relative strength within sleeve).
 CLASS_BENCHMARK: dict[str, str] = {
     "fi_treasury": "AGG",
+    "fi_muni": "MUB",
     "fi_ig": "AGG",
     "fi_hy": "AGG",
     "fi_tips": "AGG",

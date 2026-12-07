@@ -1,0 +1,88 @@
+{
+  "id": "fi_muni",
+  "nome": "Municipal Bonds (tax-exempt)",
+  "descricao": "Munis IG/national — razão muni/Treasury (proxy FMS via MUB vs DGS10) + duration/vol; ETFs e pulse diário de CUSIPs em /munis",
+  "model": {
+    "regime": "ig_regime_v1",
+    "security": "ig_security_v2",
+    "calibrated": false
+  },
+  "pesos_camada": {
+    "macro": 0.45,
+    "valuation": 0.40,
+    "tecnico": 0.15,
+    "fundamental": 0.0
+  },
+  "indicadores": [
+    {
+      "id": "ust_10y",
+      "nome": "UST 10y (DGS10)",
+      "camada": "valuation",
+      "fonte": "fred",
+      "serie": "DGS10",
+      "peso": 0.25,
+      "zscore_window": 252,
+      "direcao": "positiva"
+    },
+    {
+      "id": "ust_30y",
+      "nome": "UST 30y (DGS30)",
+      "camada": "valuation",
+      "fonte": "fred",
+      "serie": "DGS30",
+      "peso": 0.15,
+      "zscore_window": 252,
+      "direcao": "positiva"
+    },
+    {
+      "id": "term_premium",
+      "nome": "Term premium 10y (ACM)",
+      "camada": "valuation",
+      "fonte": "fred",
+      "serie": "THREEFYTP10",
+      "peso": 0.20,
+      "zscore_window": 252,
+      "direcao": "positiva"
+    },
+    {
+      "id": "fed_cut_probability",
+      "nome": "Fed cut probability 6m",
+      "camada": "macro",
+      "fonte": "external",
+      "source": "cme",
+      "series_id": "fed_cut_probability",
+      "peso": 0.20,
+      "zscore_window": 252,
+      "direcao": "positiva"
+    },
+    {
+      "id": "bond_vol_proxy",
+      "nome": "Bond vol proxy (TLT)",
+      "camada": "macro",
+      "fonte": "calculado",
+      "formula": "bond_vol_proxy",
+      "peso": 0.20,
+      "zscore_window": 252,
+      "direcao": "negativa",
+      "is_proxy": true,
+      "proxy_rationale": "Vol de rates (TLT) como proxy de stress para munis tax-exempt"
+    }
+  ],
+  "universo": [
+    {"ticker": "MUB", "nome": "iShares National Muni Bond", "benchmark": "MUB"},
+    {"ticker": "VTEB", "nome": "Vanguard Tax-Exempt Bond", "benchmark": "MUB"},
+    {"ticker": "TFI", "nome": "SPDR Nuveen Municipal Bond", "benchmark": "MUB"},
+    {"ticker": "PZA", "nome": "Invesco National AMT-Free Muni", "benchmark": "MUB"},
+    {"ticker": "SUB", "nome": "iShares Short-Term National Muni", "benchmark": "MUB"},
+    {"ticker": "SHM", "nome": "SPDR Short Term Municipal", "benchmark": "MUB"},
+    {"ticker": "IBMU", "nome": "iShares iBonds Dec 2030 Term Muni", "benchmark": "MUB"},
+    {"ticker": "ITM", "nome": "VanEck Intermediate Muni", "benchmark": "MUB"},
+    {"ticker": "HYMB", "nome": "SPDR High Yield Municipal", "benchmark": "MUB"},
+    {"ticker": "HYD", "nome": "VanEck High Yield Muni", "benchmark": "MUB"}
+  ],
+  "estagio": {
+    "regressao_dias": 90,
+    "limiar_ascendente": 0.02,
+    "limiar_descendente": -0.02
+  }
+}

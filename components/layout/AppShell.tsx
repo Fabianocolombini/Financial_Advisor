@@ -9,6 +9,7 @@ import { SignOutButton } from "./SignOutButton";
 const nav = [
   { href: "/homing", label: "Daily Digest" },
   { href: "/markets", label: "Markets" },
+  { href: "/munis", label: "Munis" },
   { href: "/wallet", label: "My Wallet" },
   { href: "/budget", label: "Budget" },
 ] as const;

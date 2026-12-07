@@ -1,0 +1,61 @@
+{
+  "data_coleta": "2026-12-07",
+  "gerado_em": "2026-12-07T10:05:10.747193-05:00",
+  "run_id": "c61a0c1d-b764-408d-9f2b-2e7d7d5faa59",
+  "modo": "producao",
+  "fontes_ok": 6,
+  "fontes_erro": 6,
+  "n_universo": 89,
+  "n_aprovados": 0,
+  "n_pendencia": 14,
+  "n_reprovados": 33,
+  "n_pendente_dados": 6,
+  "status_filtro": {
+    "APROVADO": 0,
+    "APROVADO_COM_PENDENCIA": 14,
+    "REPROVADO": 33,
+    "PENDENTE_DADOS": 6
+  },
+  "top5": [
+    {
+      "cusip": "787350EH6",
+      "yield_liquido_pct": 5.191,
+      "motivo_rank": "emissao_nova+preenche_lacuna_meses"
+    },
+    {
+      "cusip": "64987KMD7",
+      "yield_liquido_pct": 5.7,
+      "motivo_rank": "emissao_nova"
+    },
+    {
+      "cusip": "64987KKK3",
+      "yield_liquido_pct": 5.699,
+      "motivo_rank": "emissao_nova"
+    },
+    {
+      "cusip": "64987KJU3",
+      "yield_liquido_pct": 5.633,
+      "motivo_rank": "emissao_nova"
+    },
+    {
+      "cusip": "61212WQ57",
+      "yield_liquido_pct": 5.502,
+      "motivo_rank": "emissao_nova"
+    }
+  ],
+  "mercado": {
+    "UST_10a": 5.01,
+    "UST_30a": 5.37,
+    "FMS_A_30": 5.2,
+    "RATIO_AAA_30": 91.2
+  },
+  "variacao_1d_pb": {},
+  "setor_counts_carteira": {
+    "hospital": 2,
+    "habitacao": 3,
+    "agua_esgoto": 1,
+    "go_escolar": 1,
+    "etf_muni": 1,
+    "money_market": 1
+  }
+}
