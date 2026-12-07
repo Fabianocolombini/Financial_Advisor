@@ -127,7 +127,7 @@ export function MuniPulsePanel({
 
       <p className="text-xs text-zinc-600">
         Snapshot path: <code className="text-zinc-500">data/muni/latest/</code>. Refresh by running
-        muni-pulse <code className="text-zinc-500">--modo producao</code> and copying latest CSVs.
+        muni-pulse Actions publishing <code className="text-zinc-500">data/muni/latest/</code>.
         Munis ETFs also appear under Markets search tab <span className="text-zinc-400">Munis</span>.
       </p>
     </div>
