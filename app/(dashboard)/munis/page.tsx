@@ -21,9 +21,9 @@ export default async function MunisPage() {
       <div className="space-y-3">
         <h1 className="font-title text-2xl text-white">Munis</h1>
         <p className="text-sm text-zinc-400">
-          No muni snapshot found. Run the muni-pulse collector and copy{" "}
-          <code className="text-zinc-300">data/latest/*</code> into{" "}
-          <code className="text-zinc-300">data/muni/latest/</code>.
+          No muni snapshot found. The muni-pulse Actions workflow publishes{" "}
+          <code className="text-zinc-300">data/muni/latest/</code> — sync that
+          folder here after a green run.
         </p>
       </div>
     );

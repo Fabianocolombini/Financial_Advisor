@@ -1,0 +1,15 @@
+cusip,rating_moodys,rating_sp,rating_fitch,rating_apenas_seguro,data_call,preco_call,amt,setor,fonte,data
+64461XME2,A1,A+,,N,2030-08-01,100,N,hospital,watchlist_fidelity,2026-12-07
+837032CF6,A1,A+,,N,,,N,hospital,watchlist_fidelity,2026-12-07
+63968M2U2,Aa1,AA+,,N,,,N,habitacao,watchlist_fidelity,2026-12-07
+64966QJX9,Aa1,AA+,,N,2032-06-15,100,N,agua_esgoto,watchlist_fidelity,2026-12-07
+25483VE91,A2,A,,N,,,N,ensino_superior_privado,watchlist_fidelity,2026-12-07
+167591CJ3,A1,A+,,N,,,N,aeroporto,watchlist_fidelity,2026-12-07
+61212WQ40,Aa1,AA+,,N,,,N,habitacao,watchlist_fidelity,2026-12-07
+56052F4P7,Aa1,AA+,,N,,,N,habitacao,watchlist_fidelity,2026-12-07
+217345CD7,A2,A,,N,2031-06-01,100,N,hospital,watchlist_fidelity,2026-12-07
+91412HZP1,Aa2,AA,,N,,,N,ensino_superior_publico,watchlist_fidelity,2026-12-07
+02209SAB9,A3,A-,,N,,,N,hospital,watchlist_fidelity,2026-12-07
+200648CD3,Aa1,AA+,,N,,,N,go_escolar,watchlist_fidelity,2026-12-07
+939640FG8,A1,A+,,N,2030-01-01,100,N,transporte,watchlist_fidelity,2026-12-07
+64966MLA5,Aa3,AA-,,N,2033-10-15,100,N,transporte,watchlist_fidelity,2026-12-07

@@ -10,24 +10,37 @@ Classe **`fi_muni`** (tab **Munis**) + página **`/munis`** com o pulse diário 
 | ETFs muni | `lib/catalog/instruments.ts` (saíram de Treasuries/HY) |
 | Aba motor | `motor/config/abas/fi_muni.json` (benchmark `MUB`) |
 | Snapshot diário | `data/muni/latest/` (`resumo.json`, CSVs) |
+| Histórico append-only | `data/muni/historico/{mercado,oportunidades,carteira_precos}.csv` |
+| Watchlist | `data/muni/watchlist.csv` |
+| Rating/call manual | `data/muni/enriquecimento_manual.csv` (+ cópia em `latest/`) |
 | UI | `/munis` + nav Atlas |
 | API | `GET /api/muni/resumo` (autenticado) |
 
-## Atualizar o snapshot
+## Atualizar o snapshot (automático)
 
-No repo **muni-pulse** (Origin):
+No repo **muni-pulse** (Origin), o workflow **coleta-diaria-munis** roda seg–sex e **commita** `data/muni/latest/` + `data/muni/historico/` mesmo se alguma fonte falhar (`fontes_faltando` no `resumo.json`).
 
 ```bash
+# local
 python -m coletor.main --modo producao --max-issue-pages 150
 ```
 
-Copiar para o Atlas:
+Espelhar no Atlas (este repo):
 
 ```bash
-cp -R data/latest/* /path/to/Financial_Advisor/data/muni/latest/
+cp -R ../muni-pulse/data/muni/latest/* data/muni/latest/
+cp -R ../muni-pulse/data/muni/historico/* data/muni/historico/
+cp ../muni-pulse/watchlist.csv data/muni/watchlist.csv
+cp ../muni-pulse/data/enriquecimento_manual.csv data/muni/enriquecimento_manual.csv
 ```
 
-O coletor completo continua no Origin (`fabiano-colombini/muni-pulse`). Aqui no Atlas fica o consumo para o relatório matinal e a sleeve Munis no Markets.
+Canal principal de leitura: **Git** (`data/muni/latest/outcome` via `resumo.json` + CSVs), não o front Vercel.
+
+## Watchlist real
+
+CUSIPs de posição incluem Catholic `25483VE91`, Novant `837032CF6`, O'Hare `167591CJ3`, Nebraska `63968M2U2`, Montana `61212WQ40`, Maine `56052F4P7`.
+
+Preencha `data_call` / `amt` faltantes em `enriquecimento_manual.csv` olhando `resumo.json` → `top10_sem_rating` na Fidelity.
 
 ## Relação com o motor
 
