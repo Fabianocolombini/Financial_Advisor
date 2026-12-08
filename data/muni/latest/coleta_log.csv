@@ -1,42 +1,11 @@
 data_hora_execucao,run_id,modo,fonte,etapa,status,linhas,mensagem,duracao_s
-2026-12-07T10:05:10.853030-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,treasury,fetch,OK,9,,0.102
-2026-12-07T10:05:12.016097-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,fms,fetch,OK,9,,1.163
-2026-12-07T10:05:26.129776-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,yahoo,etfs,OK,16,,14.114
-2026-12-07T10:05:26.998832-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,recent,OK,50,,0.869
-2026-12-07T10:05:30.203084-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,most_active,OK,50,,3.204
-2026-12-07T10:05:56.722722-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:217345CD7,ERRO,0,issue/217345CD7: HTTP 404 em https://www.municipalbonds.com/bonds/issue/217345CD7,0.0
-2026-12-07T10:06:04.689431-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:877666AB3,ERRO,0,issue/877666AB3: HTTP 404 em https://www.municipalbonds.com/bonds/issue/877666AB3,0.0
-2026-12-07T10:06:32.711478-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:02209SAB9,ERRO,0,issue/02209SAB9: HTTP 404 em https://www.municipalbonds.com/bonds/issue/02209SAB9,0.0
-2026-12-07T10:06:40.708416-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:13063BBC5,ERRO,0,issue/13063BBC5: HTTP 404 em https://www.municipalbonds.com/bonds/issue/13063BBC5,0.0
-2026-12-07T10:06:42.692545-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:64966CCD1,ERRO,0,issue/64966CCD1: HTTP 404 em https://www.municipalbonds.com/bonds/issue/64966CCD1,0.0
-2026-12-07T10:06:50.697830-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issue:939640FG8,ERRO,0,issue/939640FG8: HTTP 404 em https://www.municipalbonds.com/bonds/issue/939640FG8,0.0
-2026-12-07T10:06:50.697950-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,municipalbonds,issues,PARCIAL,35,35/41,80.443
-2026-12-07T10:07:19.348576-05:00,c61a0c1d-b764-408d-9f2b-2e7d7d5faa59,producao,noticias,rss,OK,115,,28.651
-2026-12-07T10:31:06.769247-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,treasury,fetch,OK,9,,0.058
-2026-12-07T10:31:07.891883-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,fms,fetch,OK,9,,1.123
-2026-12-07T10:31:21.992518-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,yahoo,etfs,OK,16,,14.101
-2026-12-07T10:31:22.874384-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,municipalbonds,recent,OK,50,,0.882
-2026-12-07T10:31:26.413320-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,municipalbonds,most_active,OK,50,,3.539
-2026-12-07T10:31:33.181712-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,municipalbonds,issues,OK,4,4/4,6.616
-2026-12-07T10:31:33.181731-05:00,4f0ccd21-afa7-4994-9d0e-d461bba43342,producao,noticias,rss,PULADO,0,skip_news,0.0
-2026-12-07T10:31:45.348248-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,treasury,fetch,OK,9,,0.105
-2026-12-07T10:31:46.932943-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,fms,fetch,OK,9,,1.585
-2026-12-07T10:32:01.053834-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,yahoo,etfs,OK,16,,14.121
-2026-12-07T10:32:02.191442-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,municipalbonds,recent,OK,50,,1.138
-2026-12-07T10:32:05.836625-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,municipalbonds,most_active,OK,50,,3.645
-2026-12-07T10:32:06.005995-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,municipalbonds,issues,OK,0,0/0,0.0
-2026-12-07T10:32:06.006014-05:00,2fe1fd1c-f990-40f5-8ed6-19ff486e1394,producao,noticias,rss,PULADO,0,skip_news,0.0
-2026-12-07T10:32:28.938109-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,treasury,fetch,OK,9,,0.07
-2026-12-07T10:32:30.659484-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,fms,fetch,OK,9,,1.721
-2026-12-07T10:32:44.781085-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,yahoo,etfs,OK,16,,14.122
-2026-12-07T10:32:45.717840-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,municipalbonds,recent,OK,50,,0.937
-2026-12-07T10:32:48.745590-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,municipalbonds,most_active,OK,50,,3.028
-2026-12-07T10:32:48.902213-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,municipalbonds,issues,OK,0,0/0,0.0
-2026-12-07T10:33:41.619036-05:00,a09e0697-eb12-45cd-a5d5-119fb70bc9a7,producao,noticias,rss,OK,64,,52.717
-2026-12-07T10:33:51.068712-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,treasury,fetch,OK,9,,0.066
-2026-12-07T10:33:52.422571-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,fms,fetch,OK,9,,1.354
-2026-12-07T10:34:06.522335-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,yahoo,etfs,OK,16,,14.1
-2026-12-07T10:34:07.391122-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,municipalbonds,recent,OK,50,,0.869
-2026-12-07T10:34:10.645066-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,municipalbonds,most_active,OK,50,,3.254
-2026-12-07T10:34:10.808426-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,municipalbonds,issues,OK,0,0/0,0.0
-2026-12-07T10:35:02.885688-05:00,3dfead06-b31a-4429-92ba-4dc7809a5ba5,producao,noticias,rss,OK,64,,52.077
+2026-12-08T03:27:30.572976-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,treasury,fetch,OK,9,,0.236
+2026-12-08T03:27:31.562220-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,fms,fetch,OK,9,,0.989
+2026-12-08T03:27:45.709103-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,yahoo,etfs,OK,16,,14.147
+2026-12-08T03:27:47.067453-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,recent,OK,50,,1.358
+2026-12-08T03:27:49.864700-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,most_active,OK,50,,2.797
+2026-12-08T03:28:20.279378-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,issue:217345CD7,ERRO,0,issue/217345CD7: HTTP 404 em https://www.municipalbonds.com/bonds/issue/217345CD7,0.0
+2026-12-08T03:28:58.276766-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,issue:02209SAB9,ERRO,0,issue/02209SAB9: HTTP 404 em https://www.municipalbonds.com/bonds/issue/02209SAB9,0.0
+2026-12-08T03:29:08.262824-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,issue:939640FG8,ERRO,0,issue/939640FG8: HTTP 404 em https://www.municipalbonds.com/bonds/issue/939640FG8,0.0
+2026-12-08T03:29:08.263692-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,municipalbonds,issues,PARCIAL,37,37/40,78.337
+2026-12-08T03:30:00.861611-05:00,4396a728-8b40-4eca-9d5a-6197830735f3,producao,noticias,rss,OK,64,,52.598

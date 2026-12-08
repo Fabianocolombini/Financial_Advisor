@@ -1,24 +1,45 @@
 {
-  "data_coleta": "2026-12-07",
-  "gerado_em": "2026-12-07T10:33:50.999436-05:00",
-  "run_id": "3dfead06-b31a-4429-92ba-4dc7809a5ba5",
+  "data_coleta": "2026-12-08",
+  "gerado_em": "2026-12-08T03:27:30.333495-05:00",
+  "run_id": "4396a728-8b40-4eca-9d5a-6197830735f3",
   "modo": "producao",
-  "fontes_ok": 7,
-  "fontes_erro": 0,
-  "fontes_parcial": 0,
-  "fontes_faltando": [],
+  "fontes_ok": 6,
+  "fontes_erro": 3,
+  "fontes_parcial": 1,
+  "fontes_faltando": [
+    {
+      "fonte": "municipalbonds",
+      "etapa": "issue:217345CD7",
+      "mensagem": "issue/217345CD7: HTTP 404 em https://www.municipalbonds.com/bonds/issue/217345CD7"
+    },
+    {
+      "fonte": "municipalbonds",
+      "etapa": "issue:02209SAB9",
+      "mensagem": "issue/02209SAB9: HTTP 404 em https://www.municipalbonds.com/bonds/issue/02209SAB9"
+    },
+    {
+      "fonte": "municipalbonds",
+      "etapa": "issue:939640FG8",
+      "mensagem": "issue/939640FG8: HTTP 404 em https://www.municipalbonds.com/bonds/issue/939640FG8"
+    },
+    {
+      "fonte": "municipalbonds",
+      "etapa": "issues",
+      "mensagem": "37/40"
+    }
+  ],
   "watchlist_linhas": 20,
-  "ust_as_of": "2026-12-04",
-  "fms_as_of": "2026-12-07",
-  "n_universo": 93,
+  "ust_as_of": "2026-12-07",
+  "fms_as_of": "2026-12-08",
+  "n_universo": 90,
   "n_aprovados": 0,
-  "n_pendencia": 15,
-  "n_reprovados": 35,
+  "n_pendencia": 14,
+  "n_reprovados": 33,
   "n_pendente_dados": 6,
   "status_filtro": {
     "APROVADO": 0,
-    "APROVADO_COM_PENDENCIA": 15,
-    "REPROVADO": 35,
+    "APROVADO_COM_PENDENCIA": 14,
+    "REPROVADO": 33,
     "PENDENTE_DADOS": 6
   },
   "top5": [
@@ -94,7 +115,7 @@
       "preco_ref": 100.0,
       "ytw_ref_pct": 5.499,
       "yield_liquido_pct": 5.499,
-      "spread_curva_pb": 52.8,
+      "spread_curva_pb": 52.9,
       "meses_cupom": "mai|nov",
       "setor": "habitacao",
       "estado": "NY",
@@ -176,7 +197,7 @@
       "preco_ref": 100.0,
       "ytw_ref_pct": 5.499,
       "yield_liquido_pct": 5.499,
-      "spread_curva_pb": 52.8,
+      "spread_curva_pb": 52.9,
       "meses_cupom": "mai|nov",
       "setor": "habitacao",
       "estado": "NY",
@@ -208,7 +229,7 @@
       "preco_ref": 100.5,
       "ytw_ref_pct": 5.299,
       "yield_liquido_pct": 5.299,
-      "spread_curva_pb": 55.9,
+      "spread_curva_pb": 56.0,
       "meses_cupom": "mai|nov",
       "setor": "habitacao",
       "estado": "NY",
@@ -240,7 +261,7 @@
       "preco_ref": 101.058,
       "ytw_ref_pct": 5.234,
       "yield_liquido_pct": 5.234,
-      "spread_curva_pb": 49.0,
+      "spread_curva_pb": 49.1,
       "meses_cupom": "mai|nov",
       "setor": "habitacao",
       "estado": "ME",
@@ -294,15 +315,6 @@
       "url": "https://www.municipalbonds.com/bonds/issue/64987KJU3"
     },
     {
-      "cusip": "65821DWM9",
-      "emissor": "NORTH CAROLINA MEDICAL CARE COMMISSION HEALTH CARE FACILITIES REVENUE NOVANT HEALTH OBLIGATION GRP S",
-      "vencimento": "2052-11-01",
-      "ytw_ref_pct": 5.518,
-      "status_filtro": "REPROVADO",
-      "alertas": "RATING_PENDENTE|CALL_PENDENTE|AMT_PENDENTE",
-      "url": "https://www.municipalbonds.com/bonds/issue/65821DWM9"
-    },
-    {
       "cusip": "61212WQ57",
       "emissor": "MONTANA ST BOARD HOUSING SINGLE FAMILY MORTGAGE SERIES C",
       "vencimento": "2056-12-01",
@@ -332,7 +344,7 @@
     {
       "cusip": "59260XBD9",
       "emissor": "METROPOLITAN TRANSPORTATION AUTHORITY NEW YORK DEDICATED TAX FUND SERIES A-BIDDING GROUP 2",
-      "vencimento": "2052-11-01",
+      "vencimento": "2052-11-15",
       "ytw_ref_pct": 5.487,
       "status_filtro": "REPROVADO",
       "alertas": "RATING_PENDENTE|CALL_PENDENTE|AMT_PENDENTE",
@@ -341,7 +353,7 @@
     {
       "cusip": "649519EL5",
       "emissor": "NEW YORK LIBERTY DEVELOPMENT CORPORATION LIBERTY REVENUE REFUNDING SERIES 1WTC-PORT AUTHORITY CONSOL",
-      "vencimento": "2042-02-01",
+      "vencimento": "2042-02-15",
       "ytw_ref_pct": 5.428,
       "status_filtro": "REPROVADO",
       "alertas": "RATING_PENDENTE|CALL_PENDENTE|AMT_PENDENTE",
@@ -350,11 +362,20 @@
     {
       "cusip": "64989KLE4",
       "emissor": "NEW YORK ST POWER AUTHORITY REVENUE SERIES A",
-      "vencimento": "2050-11-01",
+      "vencimento": "2050-11-15",
       "ytw_ref_pct": 5.365,
       "status_filtro": "REPROVADO",
       "alertas": "RATING_PENDENTE|CALL_PENDENTE|AMT_PENDENTE",
       "url": "https://www.municipalbonds.com/bonds/issue/64989KLE4"
+    },
+    {
+      "cusip": "89602HAA5",
+      "emissor": "TRIBOROUGH BRIDGE AND TUNNEL AUTHORITY NEW YORK PAYROLL MOBILITY TAX SENIOR LIEN SUBORDINATED SERIES",
+      "vencimento": "2046-05-15",
+      "ytw_ref_pct": 5.323,
+      "status_filtro": "REPROVADO",
+      "alertas": "RATING_PENDENTE|CALL_PENDENTE|AMT_PENDENTE",
+      "url": "https://www.municipalbonds.com/bonds/issue/89602HAA5"
     }
   ],
   "mercado": {
