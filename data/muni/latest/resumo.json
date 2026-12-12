@@ -1,7 +1,7 @@
 {
   "data_coleta": "2026-12-11",
-  "gerado_em": "2026-12-11T07:13:20.449520-05:00",
-  "run_id": "20f7046a-39ad-4e1e-8c8c-22b6f5022a1b",
+  "gerado_em": "2026-12-11T22:32:24.331024-05:00",
+  "run_id": "61a1f7e0-8eae-473f-9314-aa7d57bdc48f",
   "modo": "producao",
   "fontes_ok": 6,
   "fontes_erro": 3,
@@ -29,7 +29,7 @@
     }
   ],
   "watchlist_linhas": 20,
-  "ust_as_of": "2026-12-10",
+  "ust_as_of": "2026-12-11",
   "fms_as_of": "2026-12-11",
   "n_universo": 90,
   "n_aprovados": 0,
@@ -347,10 +347,10 @@
     }
   ],
   "mercado": {
-    "UST_10a": 4.93,
-    "UST_30a": 5.3,
+    "UST_10a": 4.88,
+    "UST_30a": 5.26,
     "FMS_A_30": 5.2,
-    "RATIO_AAA_30": 92.5
+    "RATIO_AAA_30": 93.2
   },
   "variacao_1d_pb": {},
   "setor_counts_carteira": {
