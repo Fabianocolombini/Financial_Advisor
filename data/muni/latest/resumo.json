@@ -1,12 +1,17 @@
 {
   "data_coleta": "2026-12-15",
-  "gerado_em": "2026-12-15T02:49:38.311191-05:00",
-  "run_id": "fd63ad91-56cc-4e1f-9322-c021a8c7d6d1",
+  "gerado_em": "2026-12-15T11:56:24.534055-05:00",
+  "run_id": "afb92e2b-d9f8-4726-895a-da69d839c22d",
   "modo": "producao",
-  "fontes_ok": 6,
-  "fontes_erro": 3,
+  "fontes_ok": 5,
+  "fontes_erro": 4,
   "fontes_parcial": 1,
   "fontes_faltando": [
+    {
+      "fonte": "yahoo",
+      "etapa": "etfs",
+      "mensagem": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MUB?interval=1d&range=5d"
+    },
     {
       "fonte": "municipalbonds",
       "etapa": "issue:217345CD7",
